@@ -1,0 +1,86 @@
+alerts:
+  anomaly_threshold: 0.85
+  enabled: true
+  whatsapp_webhook: null
+audit:
+  db_path: ~/.gaia-shield/audit.db
+  retention_days: 90
+rate_limit:
+  admin: 600
+  default: 60
+  developer: 120
+  viewer: 30
+server:
+  host: 127.0.0.1
+  port: 8600
+  workers: 2
+services:
+  calendar:
+    api_url: https://www.googleapis.com/calendar/v3
+  github:
+    api_url: https://api.github.com
+  gmail:
+    api_url: https://gmail.googleapis.com
+  stripe:
+    api_url: https://api.stripe.com/v1
+  supabase:
+    api_url: null
+  vercel:
+    api_url: https://api.vercel.com
+team:
+  blocked:
+    - ramzi
+    - tonio
+  roles:
+    admin:
+      actions:
+      - '*'
+      services:
+      - '*'
+    developer:
+      actions:
+      - read
+      - write
+      - deploy
+      services:
+      - github
+      - vercel
+      - supabase
+      - ssh
+      - calendar
+      - gmail
+      - dns
+    viewer:
+      actions:
+      - read
+      services:
+      - github
+      - vercel
+  users:
+    samba:
+      phone: '+971507165175'
+      role: admin
+    dylan:
+      phone: '+33618084206'
+      role: developer
+    max:
+      phone: '+66648961956'
+      role: developer
+    leo:
+      phone: '+33615594893'
+      role: developer
+    pierre:
+      phone: '+819028637781'
+      role: developer
+    nikal:
+      phone: '+447401533350'
+      role: developer
+    robin:
+      phone: '+33664315529'
+      role: viewer
+    mathieu:
+      phone: '+33674969480'
+      role: viewer
+vault:
+  master_key_env: GAIA_SHIELD_MASTER_KEY
+  path: ~/.gaia-shield/vault.enc
